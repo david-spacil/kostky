@@ -1,4 +1,3 @@
-from typing import Concatenate as concat
 from random import randint
 
 def throw(count):
