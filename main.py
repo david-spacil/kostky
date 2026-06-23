@@ -108,7 +108,9 @@ def game(data: tuple):
             th = throw(count)
         clear()
         print(show_throw(th))
-        if check_value(th) or (not check_value(th) and th != ""):
+        if not check_value(th) and data[2] == "":
+            print("Smůla, třeba příště.")
+        else:
             msg = ("Jakou akci chcete provést?\n"
                 " - Zadejte kombinaci kostek k ponechání (dojde k jejich vyhodnocení): [pozice kostek] (např. 1 nebo 34 nebo 123456).\n"
                 " - Hodit znovu: [h].\n"
@@ -119,8 +121,7 @@ def game(data: tuple):
             inp = input(msg)
             data = evaluate(inp, count, th)
             game(data)
-        else:
-            print("Smůla, třeba příště.")
+
     elif data[0] == "msg":
         if data[1] == "ER01" or data[1] == "ER02":
             msg = data[2]
