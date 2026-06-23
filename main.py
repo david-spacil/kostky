@@ -162,7 +162,11 @@ def game(data: tuple):
         clear()
         print(show_throw(th))
         if not check_value(th) and data[2] == "" and count != 0:
-            print("Smůla, třeba příště.")
+            global score
+            score = 0
+            input("Oh no... anyway.")
+            data = evaluate("k", count, th)
+            game(data)
         else:
             if count == 0:
                 count = 6
