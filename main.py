@@ -148,7 +148,7 @@ def check_value(throw: str) -> bool:
 
     return hodnota
 
-def add_players(iter=False):    
+def add_players():    
     global pointer, first, final_score
 
     while True:
@@ -182,7 +182,7 @@ def add_players(iter=False):
             try:
                 inp = int(inp)
                 final_score = inp
-            except ValueError as e:
+            except ValueError:
                 print("Zadejte prosím platnou číselnou hodnotu.")
             else:
                 break
