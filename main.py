@@ -236,6 +236,7 @@ def game(data: tuple):
                     " - Zadejte kombinaci kostek k ponechání (dojde k jejich vyhodnocení): [pozice kostek] (např. 1 nebo 34 nebo 123456).\n"
                     " - Hodit znovu: [h].\n"
                     f" - Ukončit hod a ponechat si skóre z tohoto hodu ({score}): [k].\n"
+                    " - Ukončit hru: [exit].\n"
                 )
                 inp = input(msg)
                 data = evaluate(inp, count, th)
