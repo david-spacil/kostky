@@ -233,7 +233,18 @@ def game(data: tuple):
                 th = throw(count)
             clear()
             print(f"Vítězné skóre: {final_score}.")
-            print(f"Na tahu je {pointer} ({aggr[pointer]}).")
+
+            strikes = ""
+
+            if len(players[pointer]) > 0: 
+                if players[pointer][-1:][0] == 0:
+                    strikes = "x"
+                    if players[pointer][-2:][0] == 0:
+                        strikes += "x"
+            else:
+                strikes = ""
+                
+            print(f"Na tahu je {pointer} ({aggr[pointer]}{strikes}).")
             print(show_throw(th))
             if not check_value(th) and data[2] == "" and count != 0:
                 global score
