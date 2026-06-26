@@ -266,6 +266,11 @@ def game(data: tuple):
             print("Díky za hru a zase příště.")
             break
 
+        elif data[0] == "exit":
+            clear()
+            print("Hra byla předčasně ukončena. Snad se zase brzy uvidíme.")
+            break
+
 def main():
     clear()
     print("Vítejte ve hře v kostky!")
