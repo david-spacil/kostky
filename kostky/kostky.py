@@ -211,8 +211,8 @@ def add_players() -> None:
         else:
             break
 
-def to_sorted_tuple(d: dict[str, int], s: bool = True) -> (tuple[list[tuple[int, str, int]],
-                                                           dict[str, int]]):
+def to_sorted_tuple(d: dict[str, int], s: bool = True) -> tuple[list[tuple[int, str, int]],
+                                                                dict[str, int]]:
     L: list[tuple[int, str, int]] = []
 
     if s:
