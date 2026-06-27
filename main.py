@@ -42,8 +42,8 @@ def show_throw(throw: str) -> str:
     for i in range(1, len(throw_temp) + 1):
         pretty_list += "^  "
     pretty_list += "\n"
-    for i in range(1, len(throw_temp) + 1):
-        pretty_list += f"{i}  "
+    for i in range(len(throw_temp)):
+        pretty_list += f"{chr(97+i)}  "
     return pretty_list
 
 def clear() -> None:
@@ -76,12 +76,14 @@ def evaluate(inp: Any, count: int, throw: str) -> tuple[Any, ...]:
         pointer = nxt_key
 
     inp = str(inp)
-    if re.search(r"^\d+$", inp):
+    inp_temp: str = ""
+
+    if re.search(r"^[a-f]+$", inp):
         if len(inp) > count:
             data: tuple[Any, ...] = ("msg", "ER01", "Tolika kostkami nemůžete hodit. Zkuste to znovu: ", count, throw)
         else:
             for x in inp:
-                x = int(x)
+                x = ord(x)-96
                 if x > count:
                     if count == 1:
                         ran = "1"
@@ -89,6 +91,10 @@ def evaluate(inp: Any, count: int, throw: str) -> tuple[Any, ...]:
                         ran = f"1–{count}"
                     data = ("msg", "ER02", f"Zvolte prosím kostky v platném rozsahu ({ran}): ", count, throw)
                     return data
+                else:
+                    inp_temp += str(x)
+            inp = inp_temp
+            
             old_throw: list[str] = []
             pick: list[str] = []
             for y in range(count):
