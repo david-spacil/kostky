@@ -292,7 +292,7 @@ def game(data: tuple) -> None:
                     count = 6
                 msg: str = ("Jakou akci chcete provést?\n"
                     " - Zadejte kombinaci kostek k ponechání (dojde k jejich vyhodnocení): "
-                    "[pozice kostek] (např. 1 nebo 34 nebo 123456).\n"
+                    "[pozice kostek] (např. a nebo cd nebo abcdef).\n"
                     " - Hodit znovu: [h].\n"
                     f" - Ukončit hod a ponechat si skóre z tohoto hodu ({score}): [k].\n"
                     " - Ukončit hru: [exit].\n"
